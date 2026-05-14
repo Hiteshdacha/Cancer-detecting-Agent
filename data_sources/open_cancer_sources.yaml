@@ -1,0 +1,34 @@
+sources:
+  - name: NCI Genomic Data Commons
+    url: https://gdc.cancer.gov/
+    access: mixed_open_and_controlled
+    modalities:
+      - clinical
+      - biospecimen
+      - genomics
+    notes: >
+      Use open-access clinical and high-level genomic data for research
+      prototypes. Controlled data requires dbGaP authorization.
+  - name: The Cancer Imaging Archive
+    url: https://www.cancerimagingarchive.net/
+    access: public_collections_with_collection_specific_terms
+    modalities:
+      - CT
+      - MRI
+      - PET
+      - pathology
+      - annotations
+      - clinical_metadata
+    notes: >
+      Useful for imaging model development. Review each collection's license,
+      citation, and patient-use restrictions before downloading.
+  - name: NCI Imaging Data Commons
+    url: https://datacommons.cancer.gov/repository/imaging-data-commons
+    access: public_cloud_data
+    modalities:
+      - DICOM imaging
+      - annotations
+      - manifests
+    notes: >
+      Harmonized cloud access to public cancer imaging collections from TCIA,
+      TCGA, CPTAC, LIDC, QIN, NLST, and other programs.

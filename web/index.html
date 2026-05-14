@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cancer Support Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <canvas id="network-bg" aria-hidden="true"></canvas>
+    <main class="shell">
+      <section class="workspace" aria-label="Cancer support agent">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Clinical decision support</p>
+            <h1>Cancer Support Agent</h1>
+          </div>
+          <a class="docs-link" href="/docs">API</a>
+        </header>
+
+        <form id="case-form" class="case-grid">
+          <section class="panel intake-panel" aria-label="Patient case">
+            <div class="section-head">
+              <h2>Patient Case</h2>
+              <span id="status-pill" class="status-pill">Ready</span>
+            </div>
+
+            <div class="field-row">
+              <label>
+                <span>Age</span>
+                <input id="age" type="number" min="0" max="120" value="61" required />
+              </label>
+              <label>
+                <span>Sex</span>
+                <select id="sex">
+                  <option value="unknown">Unknown</option>
+                  <option value="female" selected>Female</option>
+                  <option value="male">Male</option>
+                  <option value="intersex">Intersex</option>
+                </select>
+              </label>
+              <label>
+                <span>Duration</span>
+                <input id="duration" type="number" min="0" max="520" value="8" />
+              </label>
+            </div>
+
+            <label>
+              <span>Symptoms</span>
+              <textarea id="symptoms">unexplained weight loss, breast lump, night sweats</textarea>
+            </label>
+
+            <label>
+              <span>History</span>
+              <textarea id="history">mother had breast cancer</textarea>
+            </label>
+
+            <label>
+              <span>Imaging Summary</span>
+              <textarea id="imaging">Mammogram report mentions irregular spiculated mass.</textarea>
+            </label>
+
+            <label>
+              <span>Pathology Summary</span>
+              <textarea id="pathology" placeholder="Optional"></textarea>
+            </label>
+
+            <label class="dropzone" for="files">
+              <input id="files" type="file" multiple accept=".txt,.csv,.json,.md,.pdf,.doc,.docx,.rtf,.jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff,.dicom,.dcm" />
+              <span class="drop-title">Attach reports or images</span>
+              <span id="file-list" class="file-list">No files selected</span>
+            </label>
+
+            <button class="primary-action" type="submit">Analyze Case</button>
+          </section>
+
+          <section class="panel results-panel" aria-live="polite" aria-label="Analysis result">
+            <div class="section-head">
+              <h2>Assessment</h2>
+              <span class="model-badge">Prototype</span>
+            </div>
+            <div id="results" class="results-empty">
+              <p>Awaiting case analysis.</p>
+            </div>
+          </section>
+        </form>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
