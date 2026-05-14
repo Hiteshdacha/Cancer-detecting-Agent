@@ -1,4 +1,4 @@
-# Cancer Support Agent
+# Cancer-detecting-Agent
 
 This project is a starter clinical decision-support agent for oncology workflows.
 It is designed to help clinicians organize patient information, surface possible
